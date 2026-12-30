@@ -18,7 +18,7 @@
 | Пакет | Версия | Лицензия |
 | --- | --- | --- |
 | [AppAny.Quartz.EntityFrameworkCore.Migrations](https://www.nuget.org/packages/AppAny.Quartz.EntityFrameworkCore.Migrations/0.4.0) | 0.4.0 | MIT |
-| [AppAny.Quartz.EntityFrameworkCore.Migrations.MySql](https://www.nuget.org/packages/AppAny.Quartz.EntityFrameworkCore.Migrations.MySql/0.4.0) | 0.4.0 | Требуется проверка |
+| [AppAny.Quartz.EntityFrameworkCore.Migrations.MySql](https://www.nuget.org/packages/AppAny.Quartz.EntityFrameworkCore.Migrations.MySql/0.4.0) | 0.4.0 | [MIT](https://www.nuget.org/packages/AppAny.Quartz.EntityFrameworkCore.Migrations.MySql/0.4.0/License) |
 | [BCrypt](https://www.nuget.org/packages/BCrypt/1.0.0) | 1.0.0 | Требуется проверка |
 | [BCrypt.Net-Next](https://www.nuget.org/packages/BCrypt.Net-Next/4.0.3) | 4.0.3 | MIT |
 | [Clave.Expressionify](https://www.nuget.org/packages/Clave.Expressionify/7.0.0-dotnet7.43) | 7.0.0-dotnet7.43 | MIT |
@@ -55,6 +55,6 @@
 | [Swashbuckle.AspNetCore](https://www.nuget.org/packages/Swashbuckle.AspNetCore/6.5.0) | 6.5.0 | MIT |
 | [Swashbuckle.AspNetCore.SwaggerUI](https://www.nuget.org/packages/Swashbuckle.AspNetCore.SwaggerUI/6.5.0) | 6.5.0 | MIT |
 
-Для BCrypt 1.0.0 и MySQL-расширения AppAny 0.4.0 не удалось подтвердить условия конкретного пакета. Проверьте их до распространения. Отдельно разберите применимость условий провайдеров Oracle MySQL и возможных исключений. Не переносите условия Pomelo на пакеты Oracle.
+В [манифесте BCrypt 1.0.0](https://api.nuget.org/v3-flatcontainer/bcrypt/1.0.0/bcrypt.nuspec) нет указания лицензии. Условия этого пакета нужно подтвердить до распространения, отдельно от BCrypt.Net-Next. Отдельно разберите применимость условий провайдеров Oracle MySQL и возможных исключений. Не переносите условия Pomelo на пакеты Oracle.
 
 Это инвентаризация прямых зависимостей. Она не устанавливает права на все транзитивные пакеты, клиентские библиотеки, изображения, шрифты, конфигурации и материалы из истории Web. Успех компиляции и NuGet Audit не подтверждает безопасность запуска или право на распространение.
