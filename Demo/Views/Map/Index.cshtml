@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amber · Карта полёта</title>
+    <link rel="icon" href="/amber.svg">
+    <link rel="stylesheet" href="/map.css">
+    <script type="module" src="/map.js"></script>
+</head>
+<body>
+<header>
+    <div class="wrap row">
+        <img src="/amber.svg" alt="" width="39" height="39">
+        <strong class="brand">Amber</strong>
+        <span class="team">Code The Cats</span>
+        <span class="mode">Офлайн</span>
+        <button id="info" class="quiet" aria-label="О демо">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.5"/></svg>
+            <span>О демо</span>
+        </button>
+    </div>
+</header>
+<main class="wrap">
+    <div class="row lead">
+        <div>
+            <h1>Карта полёта</h1>
+            <p>Учебная симуляция · Все данные вымышлены</p>
+        </div>
+        <button id="add" class="primary">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+            Новый маркер
+        </button>
+    </div>
+    <noscript>Чтобы увидеть траекторию и сохранить маркеры, разрешите JavaScript для этой страницы.</noscript>
+    <div class="layout">
+        <section class="panel chart" aria-label="Траектория спутника">
+            <div class="row legend">
+                <span><i class="line"></i>Траектория</span>
+                <span><i class="dot"></i>Пример</span>
+                <span><i class="dot own"></i>Мой маркер</span>
+            </div>
+            <div id="map" title="Выберите место для маркера">
+                @await Html.PartialAsync("_Atlas")
+                <svg id="route" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline id="track"/>
+                    <polyline id="passed"/>
+                    <g id="ticks"></g>
+                </svg>
+                <div id="pins"></div>
+                <span id="craft" hidden>
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <g transform="rotate(-35 16 16)">
+                            <path d="M3 11h6v10H3zM23 11h6v10h-6zM9 16h14M12 10h8v12h-8z"/>
+                            <path d="M12 24q4 6 8 0M16 7V4"/>
+                        </g>
+                    </svg>
+                </span>
+            </div>
+            <div class="row controls">
+                <button id="play" aria-label="Воспроизвести" disabled>
+                    <svg viewBox="0 0 24 24"><path id="playIcon" d="M7 4l12 8-12 8z"/></svg>
+                </button>
+                <input id="frame" aria-label="Кадр полёта" type="range" min="1" max="49" value="27" disabled>
+                <span>Кадр <output for="frame" id="number">—</output></span>
+            </div>
+            <div id="failure" role="alert" hidden>
+                Траектория недоступна. Проверьте файл Data/track.json.
+                <button id="retry">Повторить</button>
+            </div>
+        </section>
+        <aside>
+            <section class="panel data">
+                <div class="row between">
+                    <h2>Янтарь-01</h2>
+                    <button class="quiet" id="tle">TLE <span aria-hidden="true">↗</span></button>
+                </div>
+                <dl>
+                    <div><dt>Широта</dt><dd id="lat">—</dd></div>
+                    <div><dt>Долгота</dt><dd id="lon">—</dd></div>
+                </dl>
+            </section>
+            <section class="panel places">
+                <div class="row"><h2>Маркеры</h2><span id="count"></span></div>
+                <div id="notice" role="status"></div>
+                <ul id="markers"></ul>
+                <p>Нажмите на карту или выберите «Новый маркер» для ввода координат.</p>
+            </section>
+        </aside>
+    </div>
+    <footer>Только для обучения. Карта и траектория непригодны для навигации и наблюдений.</footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+    <form id="form" novalidate>
+        <h2 id="editorTitle">Новый маркер</h2>
+        <p>Используйте вымышленные данные. Маркеры остаются в этом браузере.</p>
+        <label>Название<input id="name" required maxlength="40" autocomplete="off" placeholder="Например, Маяк" autofocus></label>
+        <div class="fields">
+            <label>Широта<input id="latitude" inputmode="decimal" required maxlength="16" placeholder="от −90 до 90"></label>
+            <label>Долгота<input id="longitude" inputmode="decimal" required maxlength="16" placeholder="от −180 до 180"></label>
+        </div>
+        <p id="error" role="alert"></p>
+        <div class="row actions">
+            <button type="button" id="cancel">Отмена</button>
+            <button type="submit" class="primary">Сохранить</button>
+        </div>
+    </form>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">О демо Amber</h2>
+    <p>Учебный проект команды Code The Cats. Перед вами вымышленный архипелаг и 49 заданных позиций спутника. Кадры не привязаны к реальному времени.</p>
+    <h3>Синтетический TLE · Янтарь-01</h3>
+    <pre tabindex="0">1 00000U 00000A   00001.00000000  .00000000  00000-0  00000-0 0  0015
+2 00000  50.0000  00.0000 0000000  00.0000  00.0000 12.00000000    11</pre>
+    <p>Две строки показывают формат записи. Траектория нарисована отдельно. Демо не предназначено для наблюдений, наведения или отслеживания людей.</p>
+    <div class="row actions"><button id="close">Закрыть</button></div>
+</dialog>
+</body>
+</html>

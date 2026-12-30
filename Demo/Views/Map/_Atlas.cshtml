@@ -1,0 +1,44 @@
+@* Original schematic islands. Map bounds are −180…180, −90…90. *@
+<svg class="atlas" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+        <pattern id="grid" width="83.3333" height="83.3333" patternUnits="userSpaceOnUse">
+            <path d="M0 83.333V0H83.333" fill="none" stroke="#7296ac" stroke-width="1" opacity=".45"/>
+            <path d="M0 4V0H4M79.333 0H83.333V4M83.333 79.333V83.333H79.333M4 83.333H0V79.333"
+                  fill="none" stroke="#92b6cb" stroke-width="1.5" opacity=".65"/>
+        </pattern>
+        <path id="north" d="M-20 27L18 47 39 40 51 20 85 34 113 20 145 38 163 36 156 49 186 60 196 83 180 94 210 105 237 91 250 110 225 139 201 131 194 147 165 150 151 182 127 182 114 196 87 188 85 168 67 172 49 144 32 147 2 131 -20 137Z"/>
+        <path id="west" d="M76 320L102 288 121 286 146 253 176 242 191 251 227 236 241 212 259 200 275 212 278 230 308 238 305 254 342 262 361 288 389 290 409 313 389 327 347 323 335 337 319 362 289 370 277 404 251 433 225 424 203 444 196 420 203 403 185 383 195 363 166 351 148 331 109 343Z"/>
+        <path id="east" d="M586 108L631 91 656 66 680 71 712 49 736 44 751 68 798 77 823 57 863 63 875 91 935 101 926 122 888 134 892 145 864 172 831 181 825 200 792 222 761 208 735 226 699 206 686 184 698 164 672 149 635 156 626 135 601 138Z"/>
+        <path id="south" d="M571 402L589 378 602 384 629 354 657 360 679 339 691 360 724 375 716 398 751 416 766 445 731 453 730 469 698 459 669 473 646 456 617 464 603 436 581 426Z"/>
+        <path id="rim" d="M1020 266L987 276 988 291 966 302 944 293 932 312 917 314 913 354 883 368 895 394 883 417 913 442 931 460 963 449 962 475 1020 474Z"/>
+        <g id="land">
+            <use href="#north"/><use href="#west"/><use href="#east"/><use href="#south"/><use href="#rim"/>
+            <path d="M370 178l21-21 19 8-9 24-23 5zM423 173l13-14 8 6-7 11zM450 353l11-25 16-8 9 10-13 22zM495 380l14-23 17 10-4 19zM537 397l10-17 11 8-4 12zM817 292l7-21 22-4 6 22-16 17zM790 320l7-7 9 6-8 8zM301 70l8-17 15 3 2 16-19 9zM66 381l21-16 13 13-6 14-17 7zM27 418l7-11 13 5-9 14zM551 95l13-12 9 14-19 8z"/>
+        </g>
+    </defs>
+    <g stroke-linejoin="round">
+        <use href="#land" stroke="#284459" stroke-width="26" fill="none" opacity=".34"/>
+        <use href="#land" stroke="#33536a" stroke-width="12" fill="none" opacity=".42"/>
+        <use href="#land" stroke="#597d8c" stroke-width="1.5" fill="#294658"/>
+        <g fill="#355669" stroke="#47697a" stroke-width="1">
+            <use href="#north" transform="translate(20 18) scale(.8)"/>
+            <use href="#west" transform="translate(60 81) scale(.75)"/>
+            <use href="#east" transform="translate(190 32) scale(.75)"/>
+            <use href="#south" transform="translate(166 104) scale(.75)"/>
+            <use href="#rim" transform="translate(242 95) scale(.75)"/>
+        </g>
+    </g>
+    <rect width="1000" height="500" fill="url(#grid)"/>
+    <path d="M0 250h1000M500 0v500" stroke="#84a8bc" stroke-dasharray="4 6" opacity=".6"/>
+    <g class="labels">
+        <text x="88" y="106">КИРА</text><text x="708" y="130">АЛЬВЕРА</text>
+        <text x="191" y="314">ЛИОР</text><text x="625" y="418">РОНА</text>
+        <text x="410" y="285" class="sea">МОРЕ ИСКР</text>
+    </g>
+    <g class="scale">
+        <text x="12" y="78">60°</text><text x="12" y="161">30°</text><text x="12" y="244">0°</text>
+        <text x="12" y="328">−30°</text><text x="12" y="411">−60°</text>
+        <text x="148" y="489">−120°</text><text x="321" y="489">−60°</text><text x="494" y="489">0°</text>
+        <text x="656" y="489">60°</text><text x="818" y="489">120°</text>
+    </g>
+</svg>
